@@ -1,5 +1,5 @@
-Django
+Django==5.0.14
 gunicorn
-psycopg2-binary
 whitenoise
 dj-database-url
+psycopg2-binary
