@@ -40,6 +40,17 @@ urlpatterns = [
         views.member_delete,
         name="member_delete"
     ),
+    path(
+    "members/<int:pk>/delete/",
+    views.member_delete,
+    name="member_delete"
+    ),
+    path(
+    "members/<int:pk>/delete/",
+    views.member_delete,
+    name="member_delete"
+    ),
 
     path("activity/", views.activity_log, name="activity_log"),
+
 ]

@@ -15,7 +15,9 @@
     <p>
         Member ID: {{ member.member_id }}
     </p>
-
+    <p>
+    Desk Number: {{ member.desk_number|default:"—" }}
+</p>
     <p>
         Total fees: ₹{{ member.fees_amount }}
     </p>

@@ -20,6 +20,12 @@ class Member(models.Model):
     member_id = models.CharField(
         max_length=16, unique=True, editable=False
     )
+    desk_number = models.CharField(
+    max_length=10,
+    blank=True,
+    default="",
+    verbose_name="Desk Number"
+    )
     full_name = models.CharField(max_length=120)
     mobile = models.CharField(max_length=15, db_index=True)
     email = models.EmailField(blank=True)

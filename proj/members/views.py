@@ -435,3 +435,31 @@ def activity_log(request):
         "members/activity.html",
         {"page": page}
     )
+@login_required
+def member_delete(request, pk):
+    member = get_object_or_404(Member, pk=pk)
+
+    if request.method == "POST":
+        member.delete()
+        messages.success(request, "Member deleted successfully.")
+        return redirect("member_list")
+
+    return render(
+        request,
+        "members/member_confirm_delete.html",
+        {"member": member}
+    )
+@login_required
+def member_delete(request, pk):
+    member = get_object_or_404(Member, pk=pk)
+
+    if request.method == "POST":
+        member.delete()
+        messages.success(request, "Member deleted successfully.")
+        return redirect("member_list")
+
+    return render(
+        request,
+        "members/member_confirm_delete.html",
+        {"member": member}
+    )

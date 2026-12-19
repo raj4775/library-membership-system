@@ -8,6 +8,7 @@ class MemberForm(forms.ModelForm):
             "full_name", "mobile", "email", "date_of_birth", "address",
             "emergency_contact", "joined_on", "plan", "membership_start",
             "membership_end", "fees_amount", "fees_paid", "photo", "notes",
+            "desk_number",
         ]
         widgets = {
             "date_of_birth": forms.DateInput(attrs={"type": "date"}),
