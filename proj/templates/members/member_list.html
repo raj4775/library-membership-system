@@ -1,1 +1,79 @@
-{% extends "base.html" %}{% block content %}<div class="heading"><div><h1>Members</h1><p>Search and manage member records</p></div><a class="btn" href="{% url 'member_create' %}">+ Add member</a></div><form class="filters" method="get"><input name="q" value="{{ query }}" placeholder="Search name, ID or mobile"><select name="status"><option value="">All memberships</option><option value="active" {% if status == 'active' %}selected{% endif %}>Active</option><option value="expired" {% if status == 'expired' %}selected{% endif %}>Expired</option></select><button class="btn">Search</button></form>{% include "members/member_table.html" with members=page.object_list %}<div class="pagination">{% if page.has_previous %}<a href="?q={{ query }}&status={{ status }}&page={{ page.previous_page_number }}">← Previous</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?q={{ query }}&status={{ status }}&page={{ page.next_page_number }}">Next →</a>{% endif %}</div>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="heading">
+    <div>
+        <h1>Members</h1>
+        <p>Search and manage student records</p>
+    </div>
+
+    <a class="btn" href="{% url 'member_create' %}">
+        + Add member
+    </a>
+</div>
+
+<form class="filters" method="get">
+
+    <input
+        name="q"
+        value="{{ query }}"
+        placeholder="Search name, ID or mobile"
+    >
+
+    <select name="status">
+
+        <option value="">All students</option>
+
+        <option value="active"
+            {% if status == "active" %}selected{% endif %}>
+            Active
+        </option>
+
+        <option value="expired"
+            {% if status == "expired" %}selected{% endif %}>
+            Expired
+        </option>
+
+        <option value="paid"
+            {% if status == "paid" %}selected{% endif %}>
+            Fully paid
+        </option>
+
+        <option value="due"
+            {% if status == "due" %}selected{% endif %}>
+            Payment due
+        </option>
+
+    </select>
+
+    <button class="btn" type="submit">
+        Search
+    </button>
+
+</form>
+
+{% include "members/member_table.html" with members=page.object_list %}
+
+<div class="pagination">
+
+    {% if page.has_previous %}
+        <a href="?q={{ query }}&status={{ status }}&page={{ page.previous_page_number }}">
+            ← Previous
+        </a>
+    {% endif %}
+
+    <span>
+        Page {{ page.number }} of {{ page.paginator.num_pages }}
+    </span>
+
+    {% if page.has_next %}
+        <a href="?q={{ query }}&status={{ status }}&page={{ page.next_page_number }}">
+            Next →
+        </a>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="card">
+
+    <h1>Delete student</h1>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ member.full_name }}</strong>?
+    </p>
+
+    <p>
+        Member ID: {{ member.member_id }}
+    </p>
+
+    <p>
+        Total fees: ₹{{ member.fees_amount }}
+    </p>
+
+    <p>
+        Paid fees: ₹{{ member.fees_paid }}
+    </p>
+
+    <p>
+        Pending fees: ₹{{ member.pending_fees }}
+    </p>
+
+    <p>
+        <strong>
+            Warning: Deleting this student will also delete
+            their payment history. This cannot be undone.
+        </strong>
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit" class="btn">
+            Yes, Delete Student
+        </button>
+
+        <a class="btn secondary"
+           href="{% url 'member_detail' member.pk %}">
+            Cancel
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}
