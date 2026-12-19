@@ -8,6 +8,7 @@
                 <th>Name</th>
                 <th>Mobile</th>
                 <th>Plan</th>
+                <th>Due Amount</th>
                 <th>Expiry</th>
                 <th>Status</th>
                 <th>Action</th>
@@ -18,14 +19,23 @@
             {% for m in members %}
             <tr>
                 <td>{{ m.member_id }}</td>
-
                 <td>{{ m.desk_number|default:"—" }}</td>
-
                 <td>{{ m.full_name }}</td>
-
                 <td>{{ m.mobile }}</td>
-
                 <td>{{ m.get_plan_display }}</td>
+
+                <!-- Due Payment Amount -->
+                <td>
+                    {% if m.pending_fees > 0 %}
+                        <span style="color: red; font-weight: bold;">
+                            ₹{{ m.pending_fees }}
+                        </span>
+                    {% else %}
+                        <span style="color: green; font-weight: bold;">
+                            ₹0
+                        </span>
+                    {% endif %}
+                </td>
 
                 <td>{{ m.membership_end|date:"d M Y" }}</td>
 
@@ -37,20 +47,19 @@
                     {% endif %}
                 </td>
 
-              
                 <td>
-    <a href="{% url 'member_detail' m.pk %}">Open</a>
+                    <a href="{% url 'member_detail' m.pk %}">Open</a>
 
-    <a href="{% url 'member_delete' m.pk %}"
-       style="color: red; margin-left: 10px;">
-        Delete
-    </a>
-</td>
+                    <a href="{% url 'member_delete' m.pk %}"
+                       style="color: red; margin-left: 10px;">
+                        Delete
+                    </a>
+                </td>
             </tr>
 
             {% empty %}
             <tr>
-                <td colspan="8">No members found.</td>
+                <td colspan="9">No members found.</td>
             </tr>
             {% endfor %}
         </tbody>
