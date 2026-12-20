@@ -1,67 +1,205 @@
 
-<div class="table-wrap">
-    <table>
-        <thead>
-            <tr>
-                <th>Member ID</th>
-                <th>Desk No.</th>
-                <th>Name</th>
-                <th>Mobile</th>
-                <th>Plan</th>
-                <th>Due Amount</th>
-                <th>Expiry</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
+<style>
+.recent-members {
+    width: 100%;
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px 28px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
 
-        <tbody>
-            {% for m in members %}
-            <tr>
-                <td>{{ m.member_id }}</td>
-                <td>{{ m.desk_number|default:"—" }}</td>
-                <td>{{ m.full_name }}</td>
-                <td>{{ m.mobile }}</td>
-                <td>{{ m.get_plan_display }}</td>
+.members-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+}
 
-                <!-- Due Payment Amount -->
-                <td>
-                    {% if m.pending_fees > 0 %}
-                        <span style="color: red; font-weight: bold;">
-                            ₹{{ m.pending_fees }}
-                        </span>
-                    {% else %}
-                        <span style="color: green; font-weight: bold;">
-                            ₹0
-                        </span>
-                    {% endif %}
-                </td>
+.members-header h2 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
 
-                <td>{{ m.membership_end|date:"d M Y" }}</td>
+.members-header a {
+    color: #5b21b6;
+    font-size: 19px;
+    text-decoration: underline;
+}
 
-                <td>
-                    {% if m.status == "ACTIVE" %}
-                        <span class="pill green">Active</span>
-                    {% else %}
-                        <span class="pill red">Expired</span>
-                    {% endif %}
-                </td>
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
 
-                <td>
-                    <a href="{% url 'member_detail' m.pk %}">Open</a>
+.table-wrap table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    background: #fff;
+}
 
-                    <a href="{% url 'member_delete' m.pk %}"
-                       style="color: red; margin-left: 10px;">
-                        Delete
-                    </a>
-                </td>
-            </tr>
+.table-wrap th {
+    padding: 15px;
+    text-align: left;
+    color: #64748b;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e2e8f0;
+}
 
-            {% empty %}
-            <tr>
-                <td colspan="9">No members found.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+.table-wrap td {
+    padding: 16px 15px;
+    font-size: 17px;
+    color: #1e293b;
+    border-bottom: 1px solid #e8edf3;
+    white-space: nowrap;
+}
+
+.table-wrap tbody tr:hover {
+    background: #f8fafc;
+}
+
+.table-wrap tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pill {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pill.green {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.pill.red {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.due-paid {
+    color: green;
+    font-weight: 700;
+}
+
+.due-pending {
+    color: red;
+    font-weight: 700;
+}
+
+.action-open {
+    color: #1769aa;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.action-delete {
+    color: red;
+    font-weight: 700;
+    margin-left: 15px;
+    text-decoration: underline;
+}
+
+@media(max-width:768px) {
+    .recent-members {
+        padding: 18px 12px;
+    }
+
+    .members-header {
+        margin-bottom: 25px;
+    }
+
+    .members-header h2 {
+        font-size: 20px;
+    }
+
+    .members-header a {
+        font-size: 14px;
+    }
+}
+</style>
+
+<div class="recent-members">
+
+    <div class="members-header">
+        <h2>Recently added members</h2>
+        <a href="{% url 'member_list' %}">View all →</a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Member ID</th>
+                    <th>Desk No.</th>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Plan</th>
+                    <th>Due Amount</th>
+                    <th>Expiry</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for m in members|dictsort:"desk_number" %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ m.member_id }}</td>
+                    <td>{{ m.desk_number|default:"—" }}</td>
+                    <td>{{ m.full_name }}</td>
+                    <td>{{ m.mobile }}</td>
+                    <td>{{ m.get_plan_display }}</td>
+
+                    <td>
+                        {% if m.pending_fees > 0 %}
+                            <span class="due-pending">
+                                ₹{{ m.pending_fees }}
+                            </span>
+                        {% else %}
+                            <span class="due-paid">₹0</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ m.membership_end|date:"d M Y" }}</td>
+
+                    <td>
+                        {% if m.status == "ACTIVE" %}
+                            <span class="pill green">Active</span>
+                        {% else %}
+                            <span class="pill red">Expired</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a class="action-open"
+                           href="{% url 'member_detail' m.pk %}">
+                            Open
+                        </a>
+
+                        <a class="action-delete"
+                           href="{% url 'member_delete' m.pk %}">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="10">No members found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
