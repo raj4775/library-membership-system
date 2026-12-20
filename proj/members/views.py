@@ -1,7 +1,8 @@
 
 from datetime import timedelta
 from decimal import Decimal
-
+from django.db.models import IntegerField
+from django.db.models.functions import Cast
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -119,6 +120,8 @@ def dashboard(request):
 
 
 @login_required
+
+@login_required
 def member_list(request):
     query = request.GET.get("q", "").strip()
     status = request.GET.get("status", "")
@@ -149,6 +152,11 @@ def member_list(request):
             fees_amount__gt=F("fees_paid")
         )
 
+    # Sort desk numbers numerically
+    members = members.annotate(
+        desk_sort=Cast("desk_number", IntegerField())
+    ).order_by("desk_sort", "id")
+
     page = Paginator(members, 15).get_page(
         request.GET.get("page")
     )
@@ -162,6 +170,7 @@ def member_list(request):
             "status": status,
         }
     )
+
 
 
 @login_required
