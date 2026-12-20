@@ -36,7 +36,7 @@
 
 .table-wrap table {
     width: 100%;
-    min-width: 1000px;
+    min-width: 950px;
     border-collapse: collapse;
     background: #fff;
 }
@@ -138,7 +138,6 @@
         <table>
             <thead>
                 <tr>
-                    <th>Sr. No.</th>
                     <th>Member ID</th>
                     <th>Desk No.</th>
                     <th>Name</th>
@@ -154,11 +153,14 @@
             <tbody>
                 {% for m in members|dictsort:"desk_number" %}
                 <tr>
-                    <td>{{ forloop.counter }}</td>
                     <td>{{ m.member_id }}</td>
+
                     <td>{{ m.desk_number|default:"—" }}</td>
+
                     <td>{{ m.full_name }}</td>
+
                     <td>{{ m.mobile }}</td>
+
                     <td>{{ m.get_plan_display }}</td>
 
                     <td>
@@ -196,7 +198,7 @@
 
                 {% empty %}
                 <tr>
-                    <td colspan="10">No members found.</td>
+                    <td colspan="9">No members found.</td>
                 </tr>
                 {% endfor %}
             </tbody>
