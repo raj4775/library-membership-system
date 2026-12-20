@@ -1,14 +1,15 @@
 
 from datetime import timedelta
 from decimal import Decimal
-from django.db.models import IntegerField
-from django.db.models.functions import Cast
+
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Q, Sum, F, Case, When, Value, DecimalField
+from django.db.models import (
+    Q, Sum, F, Case, When, Value, DecimalField
+)
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
@@ -120,8 +121,6 @@ def dashboard(request):
 
 
 @login_required
-
-@login_required
 def member_list(request):
     query = request.GET.get("q", "").strip()
     status = request.GET.get("status", "")
@@ -152,10 +151,11 @@ def member_list(request):
             fees_amount__gt=F("fees_paid")
         )
 
-    # Sort desk numbers numerically
-    members = members.annotate(
-        desk_sort=Cast("desk_number", IntegerField())
-    ).order_by("desk_sort", "id")
+    # Numerical desk sorting; blank desks appear last
+    members = members.order_by(
+        F("desk_number").asc(nulls_last=True),
+        "id"
+    )
 
     page = Paginator(members, 15).get_page(
         request.GET.get("page")
@@ -170,7 +170,6 @@ def member_list(request):
             "status": status,
         }
     )
-
 
 
 @login_required
@@ -443,32 +442,4 @@ def activity_log(request):
         request,
         "members/activity.html",
         {"page": page}
-    )
-@login_required
-def member_delete(request, pk):
-    member = get_object_or_404(Member, pk=pk)
-
-    if request.method == "POST":
-        member.delete()
-        messages.success(request, "Member deleted successfully.")
-        return redirect("member_list")
-
-    return render(
-        request,
-        "members/member_confirm_delete.html",
-        {"member": member}
-    )
-@login_required
-def member_delete(request, pk):
-    member = get_object_or_404(Member, pk=pk)
-
-    if request.method == "POST":
-        member.delete()
-        messages.success(request, "Member deleted successfully.")
-        return redirect("member_list")
-
-    return render(
-        request,
-        "members/member_confirm_delete.html",
-        {"member": member}
     )
