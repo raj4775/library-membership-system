@@ -20,7 +20,7 @@ class Member(models.Model):
     member_id = models.CharField(
         max_length=16, unique=True, editable=False
     )
-    desk_number = models.CharField(
+    desk_number = models.IntegerField(
     max_length=10,
     blank=True,
     default="",
