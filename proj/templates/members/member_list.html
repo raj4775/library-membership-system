@@ -17,13 +17,13 @@
 <form class="filters" method="get">
 
     <input
+        type="text"
         name="q"
         value="{{ query }}"
         placeholder="Search name, ID or mobile"
     >
 
     <select name="status">
-
         <option value="">All students</option>
 
         <option value="active"
@@ -45,7 +45,6 @@
             {% if status == "due" %}selected{% endif %}>
             Payment due
         </option>
-
     </select>
 
     <button class="btn" type="submit">
@@ -59,7 +58,7 @@
 <div class="pagination">
 
     {% if page.has_previous %}
-        <a href="?q={{ query }}&status={{ status }}&page={{ page.previous_page_number }}">
+        <a href="?q={{ query|urlencode }}&status={{ status|urlencode }}&page={{ page.previous_page_number }}">
             ← Previous
         </a>
     {% endif %}
@@ -69,7 +68,7 @@
     </span>
 
     {% if page.has_next %}
-        <a href="?q={{ query }}&status={{ status }}&page={{ page.next_page_number }}">
+        <a href="?q={{ query|urlencode }}&status={{ status|urlencode }}&page={{ page.next_page_number }}">
             Next →
         </a>
     {% endif %}
